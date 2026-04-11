@@ -3,201 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction to Developmental Psychology</title>
+    <title>Introduction to Developmental Psychology | RIT Style</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         
+        :root {
+            --rit-orange: #F76902;
+            --rit-brown: #513328;
+            --rit-dark: #26160c;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
+            background-color: #fcfcfc;
         }
 
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .rit-gradient {
+            background: linear-gradient(135deg, var(--rit-orange) 0%, #d45a00 100%);
         }
 
-        .card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .rit-dark-gradient {
+            background: linear-gradient(135deg, var(--rit-brown) 0%, var(--rit-dark) 100%);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        .card-rit {
+            background: white;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-rit:hover {
+            transform: translateY(-8px);
+            border-bottom-color: var(--rit-orange);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
         .tab-content {
             display: none;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: all 0.4s ease;
         }
 
         .tab-content.active {
             display: block;
-            animation: fadeIn 0.5s ease;
+            opacity: 1;
+            transform: scale(1);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .rit-btn-active {
+            background-color: var(--rit-orange) !important;
+            color: white !important;
+            border-color: var(--rit-orange) !important;
+            box-shadow: 0 4px 14px 0 rgba(247, 105, 2, 0.39);
         }
 
-        .progress-bar {
-            transition: width 0.3s ease;
+        .tiger-stripe {
+            height: 4px;
+            width: 40px;
+            background: var(--rit-orange);
+            margin-bottom: 1rem;
+            border-radius: 2px;
         }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--rit-brown); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--rit-orange); }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body class="text-slate-900">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <span class="font-bold text-xl text-indigo-600">DevPsych 101</span>
-            <div class="hidden md:flex space-x-6">
-                <a href="#intro" class="hover:text-indigo-600 transition">Introduction</a>
-                <a href="#theories" class="hover:text-indigo-600 transition">Big Ideas</a>
-                <a href="#timeline" class="hover:text-indigo-600 transition">Lifespan</a>
-                <a href="#quiz" class="hover:text-indigo-600 transition font-semibold text-indigo-500">Self-Check</a>
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-[#F76902] rounded-md flex items-center justify-center font-black text-white italic">R</div>
+                <span class="font-extrabold text-xl tracking-tighter text-[#513328]">DEV<span class="text-[#F76902]">PSYCH</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#intro" class="text-sm font-semibold text-slate-600 hover:text-[#F76902] transition">Introduction</a>
+                <a href="#theories" class="text-sm font-semibold text-slate-600 hover:text-[#F76902] transition">Core Concepts</a>
+                <a href="#timeline" class="text-sm font-semibold text-slate-600 hover:text-[#F76902] transition">Lifespan</a>
+                <a href="#quiz" class="bg-[#F76902] text-white px-5 py-2 rounded-full text-sm font-bold hover:scale-105 transition active:scale-95 shadow-md">Self-Check</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header id="intro" class="gradient-bg text-white py-20 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-6">The Journey of Becoming</h1>
-            <p class="text-xl md:text-2xl text-indigo-100 mb-8">An Introduction to Developmental Psychology: How and why we change from womb to tomb.</p>
-            <div class="flex justify-center gap-4">
-                <a href="#theories" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-bold hover:bg-indigo-50 transition">Get Started</a>
+    <header id="intro" class="rit-dark-gradient text-white py-24 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+            <svg width="600" height="600" viewBox="0 0 100 100"><path d="M0 0 L100 100 M20 0 L100 80 M0 20 L80 100" stroke="white" stroke-width="2"/></svg>
+        </div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-[#F76902] text-xs font-bold tracking-widest uppercase mb-6 border border-white/20">Educational Module</span>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">The Evolution <br><span class="text-[#F76902]">of Human Nature</span></h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                An immersive exploration of developmental psychology. Discover how biological and environmental forces shape our growth from conception to the end of life.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#theories" class="bg-[#F76902] text-white px-10 py-4 rounded-xl font-bold hover:bg-[#d45a00] transition-all shadow-lg flex items-center justify-center">
+                    Explore Concepts
+                </a>
+                <a href="#timeline" class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-xl font-bold hover:bg-white/20 transition-all flex items-center justify-center">
+                    View Lifespan
+                </a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-12">
+    <main class="max-w-7xl mx-auto px-6 py-20">
         
-        <!-- Key Themes Section -->
-        <section id="theories" class="mb-20">
-            <h2 class="text-3xl font-bold mb-8 text-center">Three Big Questions</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Nature vs. Nurture</h3>
-                    <p class="text-slate-600">Is our development primarily driven by our genetics (Nature) or our environment and experiences (Nurture)?</p>
+        <!-- Big Questions -->
+        <section id="theories" class="mb-32">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-[#513328] mb-4 tracking-tight">Three Pillars of Inquiry</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">The foundational debates that drive the science of development.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Question 1 -->
+                <div class="card-rit p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="tiger-stripe"></div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-[#513328]">Nature vs. Nurture</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        The tension between our <span class="text-[#F76902] font-semibold italic">biological blueprint</span> and the tapestry of <span class="text-[#F76902] font-semibold italic">social experiences</span> that define who we become.
+                    </p>
                 </div>
-                <div class="card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Continuity vs. Stages</h3>
-                    <p class="text-slate-600">Is development a smooth, gradual ramp (continuity) or a series of distinct, sudden steps (stages)?</p>
+                <!-- Question 2 -->
+                <div class="card-rit p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="tiger-stripe"></div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-[#513328]">Continuity vs. Stages</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Determining if life is a smooth, continuous escalation or a sequence of qualitatively <span class="text-[#F76902] font-semibold">distinct milestones</span> and leaps.
+                    </p>
                 </div>
-                <div class="card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Stability vs. Change</h3>
-                    <p class="text-slate-600">Do our personality traits persist throughout life, or do we become completely different people as we age?</p>
+                <!-- Question 3 -->
+                <div class="card-rit p-10 rounded-3xl shadow-sm border border-slate-100">
+                    <div class="tiger-stripe"></div>
+                    <h3 class="text-2xl font-extrabold mb-4 text-[#513328]">Stability vs. Change</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Assessing if our core identity remains consistent across the lifespan or if we undergo radical <span class="text-[#F76902] font-semibold">personal transformation</span>.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Interactive Lifespan Timeline -->
-        <section id="timeline" class="mb-20">
-            <div class="bg-indigo-900 rounded-3xl p-8 md:p-12 text-white">
-                <div class="mb-12">
-                    <h2 class="text-3xl font-bold mb-4">The Lifespan Explorer</h2>
-                    <p class="text-indigo-200">Select a stage to explore the physical, cognitive, and psychosocial changes occurring during that period.</p>
+        <!-- Timeline Section -->
+        <section id="timeline" class="mb-32">
+            <div class="bg-[#26160c] rounded-[2.5rem] p-8 md:p-16 text-white shadow-2xl relative overflow-hidden">
+                <!-- Decoration -->
+                <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-[#F76902] opacity-10 rounded-full blur-3xl"></div>
+                
+                <div class="mb-12 relative z-10">
+                    <h2 class="text-4xl font-black mb-4">The Lifespan Explorer</h2>
+                    <p class="text-slate-400 text-lg">Navigate the distinct eras of human development.</p>
                 </div>
 
-                <div class="flex flex-wrap gap-2 mb-8">
-                    <button onclick="showTab('prenatal')" class="tab-btn active px-4 py-2 rounded-full border border-indigo-500 hover:bg-indigo-800 transition" id="btn-prenatal">Prenatal</button>
-                    <button onclick="showTab('infancy')" class="tab-btn px-4 py-2 rounded-full border border-indigo-500 hover:bg-indigo-800 transition" id="btn-infancy">Infancy/Toddler</button>
-                    <button onclick="showTab('childhood')" class="tab-btn px-4 py-2 rounded-full border border-indigo-500 hover:bg-indigo-800 transition" id="btn-childhood">Childhood</button>
-                    <button onclick="showTab('adolescence')" class="tab-btn px-4 py-2 rounded-full border border-indigo-500 hover:bg-indigo-800 transition" id="btn-adolescence">Adolescence</button>
-                    <button onclick="showTab('adulthood')" class="tab-btn px-4 py-2 rounded-full border border-indigo-500 hover:bg-indigo-800 transition" id="btn-adulthood">Adulthood</button>
+                <!-- Horizontal Scrollable Navigation -->
+                <div class="flex overflow-x-auto pb-6 mb-12 gap-3 no-scrollbar scroll-smooth relative z-10">
+                    <button onclick="showTab('prenatal')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap active rit-btn-active" id="btn-prenatal">Prenatal</button>
+                    <button onclick="showTab('infancy')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-infancy">Infancy</button>
+                    <button onclick="showTab('childhood')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-childhood">Childhood</button>
+                    <button onclick="showTab('adolescence')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-adolescence">Adolescence</button>
+                    <button onclick="showTab('early-adult')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-early-adult">Early Adult</button>
+                    <button onclick="showTab('middle-adult')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-middle-adult">Middle Adult</button>
+                    <button onclick="showTab('late-adult')" class="tab-btn px-6 py-3 rounded-xl border border-white/10 hover:bg-white/5 transition font-bold text-sm whitespace-nowrap" id="btn-late-adult">Late Adult</button>
                 </div>
 
-                <div id="prenatal" class="tab-content active">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Prenatal (Conception to Birth)</h3>
-                            <ul class="space-y-4 text-indigo-100">
-                                <li><strong>Germinal Stage:</strong> Rapid cell division and implantation.</li>
-                                <li><strong>Embryonic Stage:</strong> Organs begin to form; high vulnerability to teratogens.</li>
-                                <li><strong>Fetal Stage:</strong> Maturation of systems and dramatic growth.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-indigo-800/50 p-6 rounded-2xl border border-indigo-400/20">
-                            <h4 class="font-bold text-yellow-400 mb-2">Critical Concept: Teratogens</h4>
-                            <p class="text-sm">Environmental agents (alcohol, drugs, viruses) that can damage the developing embryo or fetus.</p>
+                <div class="relative z-10 min-h-[400px]">
+                    <!-- Prenatal -->
+                    <div id="prenatal" class="tab-content active">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">00</span>
+                                <h3 class="text-3xl font-black mb-6">Prenatal: The Beginning</h3>
+                                <p class="text-slate-400 mb-8 leading-relaxed">From a single cell to a complex organism in roughly 40 weeks.</p>
+                                <div class="space-y-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-6 h-6 rounded bg-[#F76902]/20 flex-shrink-0 mt-1 flex items-center justify-center text-[#F76902] font-bold text-xs">1</div>
+                                        <p><span class="text-white font-bold">Germinal:</span> Rapid division and uterine implantation.</p>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-6 h-6 rounded bg-[#F76902]/20 flex-shrink-0 mt-1 flex items-center justify-center text-[#F76902] font-bold text-xs">2</div>
+                                        <p><span class="text-white font-bold">Embryonic:</span> Essential organogenesis; highly vulnerable stage.</p>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-6 h-6 rounded bg-[#F76902]/20 flex-shrink-0 mt-1 flex items-center justify-center text-[#F76902] font-bold text-xs">3</div>
+                                        <p><span class="text-white font-bold">Fetal:</span> Growth, system maturation, and sensory preparation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-sm self-center">
+                                <h4 class="text-[#F76902] font-bold uppercase tracking-widest text-xs mb-4">Instructor's Note</h4>
+                                <h5 class="text-xl font-bold mb-4">Teratogens & Vulnerability</h5>
+                                <p class="text-slate-400 text-sm leading-relaxed italic">
+                                    Environment matters even before birth. Teratogens like alcohol or viruses highlight the "Nurture" component of prenatal development, showing how external factors can alter biological outcomes.
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div id="infancy" class="tab-content">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Infancy & Toddlerhood (Birth to 2)</h3>
-                            <ul class="space-y-4 text-indigo-100">
-                                <li><strong>Attachment:</strong> Formation of an emotional bond with caregivers (Secure vs. Insecure).</li>
-                                <li><strong>Motor Development:</strong> From reflexes to walking and manipulation.</li>
-                                <li><strong>Sensorimotor Intelligence:</strong> Piaget's first stage; learning through senses.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-indigo-800/50 p-6 rounded-2xl border border-indigo-400/20">
-                            <h4 class="font-bold text-yellow-400 mb-2">Erikson's Conflict</h4>
-                            <p class="text-sm">Trust vs. Mistrust: If needs are dependably met, infants develop a sense of basic trust.</p>
+                    <!-- Infancy -->
+                    <div id="infancy" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">01</span>
+                                <h3 class="text-3xl font-black mb-6">Infancy & Toddlerhood</h3>
+                                <p class="text-slate-400 mb-8 leading-relaxed">Birth to age 2: A period of explosive growth and emotional bonding.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Attachment:</strong> Secure vs. Insecure bonds.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Motor Mastery:</strong> From reflexes to running.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Sensorimotor:</strong> Learning through sensory input.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Erikson: Trust vs. Mistrust</h5>
+                                <p class="text-slate-400 text-sm italic">The infant’s primary task is determining if the world is a safe place based on caregiver reliability.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div id="childhood" class="tab-content">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Early & Middle Childhood (2 to 12)</h3>
-                            <ul class="space-y-4 text-indigo-100">
-                                <li><strong>Language Explosion:</strong> Rapid vocabulary growth and grammar usage.</li>
-                                <li><strong>Theory of Mind:</strong> Ability to understand that others have different beliefs and perspectives.</li>
-                                <li><strong>Socialization:</strong> Learning norms through school, peers, and family.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-indigo-800/50 p-6 rounded-2xl border border-indigo-400/20">
-                            <h4 class="font-bold text-yellow-400 mb-2">Cognitive Milestone</h4>
-                            <p class="text-sm">Conservation: Understanding that properties like mass or volume remain the same despite changes in form.</p>
+                    <!-- Childhood -->
+                    <div id="childhood" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">02</span>
+                                <h3 class="text-3xl font-black mb-6">Childhood Development</h3>
+                                <p class="text-slate-400 mb-8">Age 2 to 12: Cognitive expansion and social integration.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Theory of Mind:</strong> Understanding other perspectives.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Socialization:</strong> Peer group influence takes root.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Operational Thought:</strong> Logic begins to replace intuition.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Piaget's Conservation</h5>
+                                <p class="text-slate-400 text-sm italic">The landmark realization that physical quantity stays the same despite changes in container shape.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div id="adolescence" class="tab-content">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Adolescence (12 to 18)</h3>
-                            <ul class="space-y-4 text-indigo-100">
-                                <li><strong>Puberty:</strong> Period of sexual maturation and physical change.</li>
-                                <li><strong>Prefrontal Cortex:</strong> Continued development of decision-making and impulse control.</li>
-                                <li><strong>Identity Formation:</strong> Exploring roles and establishing a sense of self.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-indigo-800/50 p-6 rounded-2xl border border-indigo-400/20">
-                            <h4 class="font-bold text-yellow-400 mb-2">Moral Development</h4>
-                            <p class="text-sm">Kohlberg’s Stages: Moving from self-interest toward abstract principles of ethics and justice.</p>
+                    <!-- Adolescence -->
+                    <div id="adolescence" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">03</span>
+                                <h3 class="text-3xl font-black mb-6">Adolescence</h3>
+                                <p class="text-slate-400 mb-8 italic">The transition between childhood and independence.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Puberty:</strong> Biological readiness for reproduction.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Brain Maturation:</strong> Prefrontal cortex vs. Limbic system.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Identity:</strong> Exploring "Who am I?"</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Kohlberg's Morality</h5>
+                                <p class="text-slate-400 text-sm italic">Adolescents move from fear of punishment to principled ethical reasoning.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div id="adulthood" class="tab-content">
-                    <div class="grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Adulthood & Aging (18 to End of Life)</h3>
-                            <ul class="space-y-4 text-indigo-100">
-                                <li><strong>Emerging Adulthood:</strong> The transition phase (approx. 18-25).</li>
-                                <li><strong>Cognitive Decline:</strong> Fluid intelligence (speed) drops, but Crystallized intelligence (wisdom) often grows.</li>
-                                <li><strong>Generativity:</strong> Finding meaning through work, family, and giving back.</li>
-                            </ul>
+                    <!-- Early Adulthood -->
+                    <div id="early-adult" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">04</span>
+                                <h3 class="text-3xl font-black mb-6">Early Adulthood</h3>
+                                <p class="text-slate-400 mb-8">Age 20 to 40: Establishing foundations for life.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Peak Vitality:</strong> Physical systems at their maximum.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Intimacy:</strong> Formation of committed partnerships.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Emerging Adulthood:</strong> The 18-25 exploratory bridge.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Conflict: Intimacy vs. Isolation</h5>
+                                <p class="text-slate-400 text-sm italic">The push and pull between self-discovery and merging lives with another person.</p>
+                            </div>
                         </div>
-                        <div class="bg-indigo-800/50 p-6 rounded-2xl border border-indigo-400/20">
-                            <h4 class="font-bold text-yellow-400 mb-2">Socioemotional Selectivity</h4>
-                            <p class="text-sm">Older adults prioritize emotionally meaningful relationships over broad social networks.</p>
+                    </div>
+
+                    <!-- Middle Adulthood -->
+                    <div id="middle-adult" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">05</span>
+                                <h3 class="text-3xl font-black mb-6">Middle Adulthood</h3>
+                                <p class="text-slate-400 mb-8">Age 40 to 65: The prime of contribution.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Legacy:</strong> Career and parenting focus.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Sandwich Generation:</strong> Multigenerational caregiving.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Physical Shift:</strong> Menopause and sensory decline.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Generativity vs. Stagnation</h5>
+                                <p class="text-slate-400 text-sm italic">The desire to nurture the next generation vs. self-absorption.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Late Adulthood -->
+                    <div id="late-adult" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[#F76902] font-black text-6xl opacity-20 block mb-4 italic">06</span>
+                                <h3 class="text-3xl font-black mb-6">Late Adulthood</h3>
+                                <p class="text-slate-400 mb-8">65+ Years: Reflection and wisdom.</p>
+                                <ul class="space-y-4">
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Crystallized Intel:</strong> Knowledge & wisdom peaks.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Fluid Intel:</strong> Processing speed declines.</li>
+                                    <li><span class="text-[#F76902] font-bold mr-2">●</span> <strong>Selectivity:</strong> Deepening core relationships.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                                <h5 class="text-xl font-bold mb-4">Integrity vs. Despair</h5>
+                                <p class="text-slate-400 text-sm italic">A summative evaluation of one's journey—feeling whole or feeling regret.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -205,71 +331,92 @@
         </section>
 
         <!-- Quiz Section -->
-        <section id="quiz" class="mb-20">
-            <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-100">
-                <div id="quiz-intro">
-                    <h2 class="text-3xl font-bold mb-4">Check Your Knowledge</h2>
-                    <p class="text-slate-600 mb-8">Test your understanding of these fundamental developmental concepts.</p>
-                    <button onclick="startQuiz()" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition">Start Quiz</button>
+        <section id="quiz" class="mb-32">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-black text-[#513328] mb-4">Knowledge Challenge</h2>
+                    <p class="text-slate-500">Master the basics of developmental psychology.</p>
                 </div>
 
-                <div id="quiz-container" class="hidden">
-                    <div class="mb-6 flex justify-between items-center">
-                        <span id="quiz-progress-text" class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Question 1 of 5</span>
-                        <div class="w-1/2 h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div id="quiz-progress-bar" class="h-full bg-indigo-500 progress-bar" style="width: 20%"></div>
+                <div class="bg-white p-10 md:p-16 rounded-[2rem] shadow-2xl border border-slate-100 relative overflow-hidden">
+                    <div id="quiz-intro" class="text-center">
+                        <div class="w-20 h-20 bg-[#F76902]/10 text-[#F76902] rounded-full flex items-center justify-center mx-auto mb-8">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
                         </div>
-                    </div>
-                    
-                    <h3 id="question-text" class="text-2xl font-bold mb-8"></h3>
-                    
-                    <div id="options-container" class="space-y-4 mb-8">
-                        <!-- Options injected here -->
+                        <h3 class="text-3xl font-extrabold text-[#513328] mb-4">Ready to test your grit?</h3>
+                        <p class="text-slate-600 mb-10 text-lg">5 questions. Instant feedback. Total mastery.</p>
+                        <button onclick="startQuiz()" class="bg-[#F76902] text-white px-12 py-5 rounded-2xl font-black text-lg hover:bg-[#d45a00] hover:scale-105 transition-all shadow-xl active:scale-95">Start Evaluation</button>
                     </div>
 
-                    <div id="feedback" class="hidden p-4 rounded-xl mb-6 font-medium"></div>
-                    
-                    <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-800 text-white py-4 rounded-xl font-bold hover:bg-slate-900 transition">Next Question</button>
-                </div>
+                    <div id="quiz-container" class="hidden">
+                        <div class="mb-10">
+                            <div class="flex justify-between items-center mb-4">
+                                <span id="quiz-progress-text" class="text-xs font-black text-[#F76902] uppercase tracking-[0.2em]">Step 1 / 5</span>
+                                <span id="score-counter" class="text-sm font-bold text-slate-400">Score: 0</span>
+                            </div>
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="h-full bg-[#F76902] progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <h3 id="question-text" class="text-2xl md:text-3xl font-extrabold mb-10 text-[#513328] leading-tight"></h3>
+                        
+                        <div id="options-container" class="grid gap-4 mb-10">
+                            <!-- Options -->
+                        </div>
 
-                <div id="quiz-results" class="hidden text-center">
-                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div id="feedback" class="hidden p-6 rounded-2xl mb-8 font-semibold text-center border-2"></div>
+                        
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-[#513328] text-white py-5 rounded-2xl font-black hover:bg-[#26160c] transition-all shadow-lg active:scale-95">Next Step</button>
                     </div>
-                    <h3 class="text-3xl font-bold mb-2">Great Job!</h3>
-                    <p id="final-score" class="text-xl text-slate-600 mb-8"></p>
-                    <button onclick="resetQuiz()" class="text-indigo-600 font-bold hover:underline">Retake Quiz</button>
+
+                    <div id="quiz-results" class="hidden text-center">
+                        <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-4xl font-black text-[#513328] mb-4">Session Complete</h3>
+                        <p id="final-score" class="text-2xl text-slate-600 mb-10"></p>
+                        <button onclick="resetQuiz()" class="text-[#F76902] font-black hover:scale-105 transition-transform">Retake Assessment</button>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-slate-900 text-slate-400 py-12 px-4">
-        <div class="max-w-6xl mx-auto text-center">
-            <p class="mb-4">Developmental Psychology: From Womb to Tomb</p>
-            <p class="text-sm">Designed for Introductory Psychology Students</p>
+    <footer class="bg-[#26160c] text-white py-20 px-6 border-t-[6px] border-[#F76902]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="w-6 h-6 bg-[#F76902] rounded flex items-center justify-center font-black text-white italic text-xs">R</div>
+                    <span class="font-black text-xl tracking-tighter italic">TIGERS <span class="text-[#F76902]">PSYCH</span></span>
+                </div>
+                <p class="text-slate-400 max-w-sm text-sm">Empowering students with accessible, interactive education. Built for the Rochester community of learners.</p>
+            </div>
+            <div class="md:text-right text-slate-500 text-xs uppercase tracking-widest font-bold">
+                <p>&copy; 2024 Instructional Design Labs</p>
+                <p class="mt-2">Rochester Institute of Technology Concept</p>
+            </div>
         </div>
     </footer>
 
     <script>
         // Lifespan Timeline Logic
         function showTab(tabId) {
-            // Hide all contents
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
+                tab.style.display = 'none';
             });
-            // Deactivate all buttons
+            
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-indigo-600', 'border-white');
-                btn.classList.add('border-indigo-500');
+                btn.classList.remove('rit-btn-active');
             });
 
-            // Show current
-            document.getElementById(tabId).classList.add('active');
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.add('active', 'bg-indigo-600', 'border-white');
-            activeBtn.classList.remove('border-indigo-500');
+            const activeContent = document.getElementById(tabId);
+            activeContent.style.display = 'block';
+            setTimeout(() => activeContent.classList.add('active'), 10);
+            
+            document.getElementById('btn-' + tabId).classList.add('rit-btn-active');
         }
 
         // Quiz Logic
@@ -278,31 +425,31 @@
                 question: "Which term refers to environmental agents that can cause harm to a developing fetus?",
                 options: ["Nutrients", "Teratogens", "Zygotes", "Chromosomes"],
                 correct: 1,
-                explanation: "Teratogens are substances like alcohol or certain viruses that can cross the placenta and damage development."
+                explanation: "Teratogens cross the placenta and damage biological systems during critical periods."
             },
             {
-                question: "In Piaget's theory, the understanding that an object exists even when out of sight is called:",
+                question: "Understanding that an object exists even when out of sight is called:",
                 options: ["Conservation", "Egocentrism", "Object Permanence", "Assimilation"],
                 correct: 2,
-                explanation: "Object Permanence typically develops in the sensorimotor stage (birth to 2 years)."
+                explanation: "This sensorimotor milestone typically emerges within the first 2 years of life."
             },
             {
-                question: "According to Erikson, what is the primary social conflict of adolescence?",
-                options: ["Trust vs. Mistrust", "Identity vs. Role Confusion", "Intimacy vs. Isolation", "Initiative vs. Guilt"],
+                question: "Which conflict defines the primary struggle of Middle Adulthood?",
+                options: ["Trust vs. Mistrust", "Generativity vs. Stagnation", "Intimacy vs. Isolation", "Integrity vs. Despair"],
                 correct: 1,
-                explanation: "Adolescents struggle with defining who they are and what they want to do in life."
+                explanation: "Middle adulthood (40-65) focuses on giving back and contributing to the next generation."
             },
             {
-                question: "Which type of intelligence refers to accumulated knowledge and verbal skills, often increasing with age?",
+                question: "What type of intelligence refers to accumulated wisdom and knowledge?",
                 options: ["Fluid Intelligence", "Emotional Intelligence", "Crystallized Intelligence", "Practical Intelligence"],
                 correct: 2,
-                explanation: "Crystallized intelligence represents wisdom and facts, which generally remain stable or improve as we age."
+                explanation: "Unlike fluid intelligence, crystallized intelligence often grows or stabilizes into late adulthood."
             },
             {
-                question: "The 'Nature' side of the developmental debate emphasizes the role of:",
-                options: ["Education", "Environment", "Genetics", "Parenting"],
+                question: "Nature-based theories of development prioritize which factor?",
+                options: ["Home Environment", "Socioeconomics", "Genetics", "Schooling"],
                 correct: 2,
-                explanation: "Nature refers to biological and genetic influences on development."
+                explanation: "Nature refers specifically to biological/genetic blueprints."
             }
         ];
 
@@ -318,7 +465,7 @@
         function loadQuestion() {
             const data = quizData[currentQuestion];
             document.getElementById('question-text').innerText = data.question;
-            document.getElementById('quiz-progress-text').innerText = `Question ${currentQuestion + 1} of ${quizData.length}`;
+            document.getElementById('quiz-progress-text').innerText = `Step ${currentQuestion + 1} / ${quizData.length}`;
             document.getElementById('quiz-progress-bar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
             
             const optionsContainer = document.getElementById('options-container');
@@ -326,7 +473,7 @@
             
             data.options.forEach((option, index) => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-indigo-200 transition bg-slate-50 font-medium";
+                btn.className = "w-full text-left p-6 rounded-2xl border-2 border-slate-100 hover:border-[#F76902]/30 hover:bg-[#F76902]/5 transition-all bg-slate-50 font-bold text-slate-700";
                 btn.innerText = option;
                 btn.onclick = () => checkAnswer(index);
                 optionsContainer.appendChild(btn);
@@ -342,28 +489,21 @@
             const nextBtn = document.getElementById('next-btn');
             const options = document.getElementById('options-container').children;
 
-            // Disable all buttons
-            for (let btn of options) {
-                btn.disabled = true;
-                btn.classList.add('opacity-50');
-            }
+            for (let btn of options) btn.disabled = true;
 
             if (index === data.correct) {
                 score++;
-                feedback.innerText = "Correct! " + data.explanation;
-                feedback.className = "p-4 rounded-xl mb-6 font-medium bg-green-100 text-green-800";
-                options[index].classList.remove('opacity-50', 'border-slate-100');
-                options[index].classList.add('border-green-500', 'bg-green-50');
+                document.getElementById('score-counter').innerText = `Score: ${score}`;
+                feedback.innerHTML = `<span class='text-green-600'>Perfect!</span> <br><span class='text-sm font-normal'>${data.explanation}</span>`;
+                feedback.className = "p-6 rounded-2xl mb-8 font-bold text-center border-2 bg-green-50 border-green-200 block";
+                options[index].classList.add('border-green-500', 'bg-green-100');
             } else {
-                feedback.innerText = "Not quite. " + data.explanation;
-                feedback.className = "p-4 rounded-xl mb-6 font-medium bg-red-100 text-red-800";
-                options[index].classList.remove('opacity-50', 'border-slate-100');
-                options[index].classList.add('border-red-500', 'bg-red-50');
-                options[data.correct].classList.remove('opacity-50', 'border-slate-100');
+                feedback.innerHTML = `<span class='text-red-600'>Incorrect</span> <br><span class='text-sm font-normal'>${data.explanation}</span>`;
+                feedback.className = "p-6 rounded-2xl mb-8 font-bold text-center border-2 bg-red-50 border-red-200 block";
+                options[index].classList.add('border-red-500', 'bg-red-100');
                 options[data.correct].classList.add('border-green-500');
             }
 
-            feedback.classList.remove('hidden');
             nextBtn.classList.remove('hidden');
         }
 
@@ -379,17 +519,18 @@
         function showResults() {
             document.getElementById('quiz-container').classList.add('hidden');
             document.getElementById('quiz-results').classList.remove('hidden');
-            document.getElementById('final-score').innerText = `You scored ${score} out of ${quizData.length}`;
+            document.getElementById('final-score').innerText = `You earned ${score} / ${quizData.length} points.`;
         }
 
         function resetQuiz() {
             currentQuestion = 0;
             score = 0;
+            document.getElementById('score-counter').innerText = `Score: 0`;
             document.getElementById('quiz-results').classList.add('hidden');
             document.getElementById('quiz-intro').classList.remove('hidden');
         }
 
-        // Initialize first tab
+        // Initialize
         window.onload = () => showTab('prenatal');
     </script>
 </body>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-2xl w-full">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Resource Library</h1>
+            <p class="text-slate-600">Select a document below to get started.</p>
+        </header>
+
+        <nav class="grid gap-6 sm:grid-cols-2">
+            <!-- D2L HTML Tutorial Link -->
+            <a href="d2l-html-tutorial.html" class="card block p-8 bg-white rounded-2xl border border-slate-200 text-center group">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold text-slate-800 mb-1">HTML Tutorial</h2>
+                <p class="text-sm text-slate-500">D2L Guide & Resources</p>
+            </a>
+
+            <!-- Developmental Psychology Link -->
+            <a href="dev_psy.html" class="card block p-8 bg-white rounded-2xl border border-slate-200 text-center group">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-bold text-slate-800 mb-1">Dev Psychology</h2>
+                <p class="text-sm text-slate-500">Developmental Psychology Notes</p>
+            </a>
+        </nav>
+
+        <footer class="mt-16 text-center text-slate-400 text-sm">
+            <p>&copy; 2024 Document Repository</p>
+        </footer>
+    </div>
+</body>
+</html>
